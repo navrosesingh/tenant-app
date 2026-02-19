@@ -1,0 +1,10 @@
+{
+  "name": "tenant-app-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'build step placeholder' && mkdir -p dist && cp -r src/* dist/",
+    "start": "node dist/main.js",
+    "test": "echo 'No tests yet'"
+  }
+}
