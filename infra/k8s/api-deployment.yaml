@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenant-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tenant-api
+  template:
+    metadata:
+      labels:
+        app: tenant-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/your-org/tenant-api:latest
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: tenant-api-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tenant-api
+spec:
+  selector:
+    app: tenant-api
+  ports:
+    - port: 80
+      targetPort: 3000
